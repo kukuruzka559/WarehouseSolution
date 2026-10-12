@@ -11,17 +11,19 @@ using System.Windows.Media.Imaging;
 using System.Windows.Navigation;
 using System.Windows.Shapes;
 
+using System.Windows.Controls;
+
 namespace WarehouseApp.Pages
 {
-    /// <summary>
-    /// Логика взаимодействия для ProductsPage.xaml
-    /// </summary>
     public partial class ProductsPage : Page
     {
         public ProductsPage()
         {
             InitializeComponent();
-            public void AddNewProduct() { }
+        }
+
+        public void AddNewProduct()
+        {
+        }
     }
-    
 }
