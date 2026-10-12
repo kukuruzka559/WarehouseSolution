@@ -16,7 +16,7 @@
         <GradientStop Color="Navy"   Offset="1"/>
     </RadialGradientBrush>
 
-    <ImageBrush x:Key="TextureBrush" ImageSource="/Images/rose.jpg"
+    <ImageBrush x:Key="TextureBrush" ImageSource="/Images/rose.png"
                 TileMode="Tile" Viewport="0,0,40,40"
                 ViewportUnits="Absolute" Opacity="0.35"/>
 </ResourceDictionary>

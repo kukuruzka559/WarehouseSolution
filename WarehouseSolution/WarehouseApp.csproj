@@ -12,6 +12,7 @@
     <None Remove="Data\SampleDocument.txt" />
     <None Remove="Data\SamplePage.html" />
     <None Remove="Fonts\Mtcorsva.ttf" />
+    <None Remove="Fonts\Retrogression-Regular.ttf" />
     <None Remove="Images\logo.png" />
     <None Remove="Images\rose.png" />
     <None Remove="Resources\StringTable.ru-ru.resText" />
@@ -26,6 +27,9 @@
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>
     <Content Include="Data\SamplePage.html">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\rose.png">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>
   </ItemGroup>
@@ -49,11 +53,11 @@
     <Resource Include="Fonts\Mtcorsva.ttf">
       <CopyToOutputDirectory>Never</CopyToOutputDirectory>
     </Resource>
-    <Resource Include="Images\logo.png">
+    <Resource Include="Fonts\Retrogression-Regular.ttf">
       <CopyToOutputDirectory>Never</CopyToOutputDirectory>
     </Resource>
-    <Resource Include="Images\rose.png">
-      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    <Resource Include="Images\logo.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Resource>
   </ItemGroup>
 

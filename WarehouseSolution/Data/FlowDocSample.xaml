@@ -1,1 +1,22 @@
-﻿<?xml version="1.0" encoding="utf-8" ?> 
+﻿<FlowDocument xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+              ColumnWidth="400" FontFamily="Segoe UI" Background="White">
+	<Paragraph FontSize="20" FontWeight="Bold" TextAlignment="Center">
+		Документ, загруженный из XAML
+	</Paragraph>
+	<Paragraph>
+		Этот <Italic>документ</Italic> был сохранён во внешнем файле и загружен
+		во время выполнения через <Bold>XamlReader.Load()</Bold>.
+	</Paragraph>
+	<List MarkerStyle="Box">
+		<ListItem>
+			<Paragraph>Пункт 1</Paragraph>
+		</ListItem>
+		<ListItem>
+			<Paragraph>Пункт 2</Paragraph>
+		</ListItem>
+		<ListItem>
+			<Paragraph>Пункт 3</Paragraph>
+		</ListItem>
+	</List>
+</FlowDocument>

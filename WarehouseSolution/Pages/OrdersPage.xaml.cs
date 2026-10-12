@@ -11,16 +11,12 @@ using System.Windows.Media.Imaging;
 using System.Windows.Navigation;
 using System.Windows.Shapes;
 
+using System.Windows.Controls;
+
 namespace WarehouseApp.Pages
 {
-    /// <summary>
-    /// Логика взаимодействия для OrdersPage.xaml
-    /// </summary>
     public partial class OrdersPage : Page
     {
-        public OrdersPage()
-        {
-            InitializeComponent();
-        }
+        public OrdersPage() { InitializeComponent(); }
     }
 }
