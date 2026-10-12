@@ -1,0 +1,99 @@
+﻿<Page x:Class="WarehouseApp.Pages.DashboardPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      Title="Главная" Background="Transparent">
+
+    <Page.Resources>
+        <RadialGradientBrush x:Key="PageRadial" GradientOrigin="0.3,0.3">
+            <GradientStop Color="#FFFFE4B5" Offset="0"/>
+            <GradientStop Color="#FF87CEEB" Offset="0.7"/>
+        </RadialGradientBrush>
+    </Page.Resources>
+
+    <Grid Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- Заголовок с градиентом -->
+        <Border Grid.Row="0" CornerRadius="10" Padding="20,10" Margin="0,0,0,15">
+            <Border.Background>
+                <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                    <GradientStop Color="#FF00BFFF" Offset="0"/>
+                    <GradientStop Color="#FF8A2BE2" Offset="1"/>
+                </LinearGradientBrush>
+            </Border.Background>
+            <TextBlock Text="Складской учёт — Панель управления"
+                       FontSize="24" FontWeight="Bold" Foreground="White"/>
+        </Border>
+
+        <Grid Grid.Row="1">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <!-- Анимированный текст с текстурой -->
+            <Border Grid.Column="0" Margin="5" CornerRadius="8"
+                    Background="{StaticResource PageRadial}">
+                <Viewbox Margin="20">
+                    <TextBlock x:Name="animText" Text="СКЛАД" FontSize="80" FontWeight="Bold">
+                        <TextBlock.Foreground>
+                            <ImageBrush ImageSource="/Images/rose.png" Opacity="0.9"/>
+                        </TextBlock.Foreground>
+                        <TextBlock.RenderTransform>
+                            <RotateTransform x:Name="rotTrans" Angle="0"/>
+                        </TextBlock.RenderTransform>
+                        <TextBlock.Triggers>
+                            <EventTrigger RoutedEvent="TextBlock.MouseEnter">
+                                <BeginStoryboard>
+                                    <Storyboard>
+                                        <DoubleAnimation Storyboard.TargetName="rotTrans"
+                                            Storyboard.TargetProperty="Angle"
+                                            From="0" To="10" Duration="0:0:0.6"
+                                            AutoReverse="True" RepeatBehavior="3x"/>
+                                    </Storyboard>
+                                </BeginStoryboard>
+                            </EventTrigger>
+                            <EventTrigger RoutedEvent="TextBlock.Loaded">
+                                <BeginStoryboard>
+                                    <Storyboard>
+                                        <DoubleAnimation Storyboard.TargetName="animText"
+                                            Storyboard.TargetProperty="Opacity"
+                                            From="0.4" To="1" Duration="0:0:1.5"
+                                            AutoReverse="True" RepeatBehavior="Forever"/>
+                                    </Storyboard>
+                                </BeginStoryboard>
+                            </EventTrigger>
+                        </TextBlock.Triggers>
+                    </TextBlock>
+                </Viewbox>
+            </Border>
+
+            <!-- Сводка -->
+            <Border Grid.Column="1" Margin="5" Padding="15" CornerRadius="8"
+                    Background="{StaticResource HeaderGradient}"
+                    ToolTip="Сводка по складу за сегодня">
+                <ScrollViewer VerticalScrollBarVisibility="Auto">
+                    <StackPanel>
+                        <TextBlock Text="Сводка" FontSize="20" FontWeight="Bold" Foreground="White"/>
+                        <TextBlock Text="Товаров: 128" Foreground="White" Margin="0,5"/>
+                        <TextBlock Text="Заказов: 27"   Foreground="White" Margin="0,5"/>
+                        <TextBlock Text="Свободных ячеек: 42" Foreground="White" Margin="0,5"/>
+                        <TextBlock Text="Наведи мышь на блок" Foreground="White"
+                                   Margin="0,10,0,0" FontStyle="Italic"/>
+                    </StackPanel>
+                </ScrollViewer>
+            </Border>
+        </Grid>
+
+        <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,15">
+            <Button Content="Товары" Padding="15,8" Margin="5" Click="GoProducts_Click"/>
+            <Button Content="Заказы" Padding="15,8" Margin="5" Click="GoOrders_Click"/>
+            <Button Content="Документация" Padding="15,8" Margin="5" Click="GoDocs_Click"/>
+            <Button Content="Аналитика" Padding="15,8" Margin="5" Click="GoCharts_Click"/>
+        </StackPanel>
+    </Grid>
+</Page>

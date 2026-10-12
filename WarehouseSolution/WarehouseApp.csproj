@@ -1,0 +1,69 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UseWPF>true</UseWPF>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <None Remove="Data\SampleDocument.txt" />
+    <None Remove="Data\SamplePage.html" />
+    <None Remove="Fonts\Mtcorsva.ttf" />
+    <None Remove="Images\logo.png" />
+    <None Remove="Images\rose.png" />
+    <None Remove="Resources\StringTable.ru-ru.resText" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Page Remove="Data\FlowDocSample.xaml" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Content Include="Data\SampleDocument.txt">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Data\SamplePage.html">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\LibraryResource\LibraryResource.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Content Include="Data\FlowDocSample.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+  </ItemGroup>
+
+  <ItemGroup>
+    <EmbeddedResource Include="Resources\StringTable.ru-ru.resText" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Resource Include="Fonts\Mtcorsva.ttf">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Images\logo.png">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Images\rose.png">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </Resource>
+  </ItemGroup>
+
+  <ItemGroup>
+    <Page Update="Resources\ResBrushes.xaml">
+      <CopyToOutputDirectory></CopyToOutputDirectory>
+    </Page>
+    <Page Update="Resources\Styles.xaml">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </Page>
+  </ItemGroup>
+
+</Project>
