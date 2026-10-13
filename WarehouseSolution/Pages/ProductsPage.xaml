@@ -55,7 +55,12 @@
 
             <!-- ========== Справа: текущий заказ ========== -->
             <Border Grid.Column="1" BorderBrush="#FFFF6F00" BorderThickness="2"
-                    CornerRadius="8" Background="#FFFFF8E1">
+                    CornerRadius="8" Background="#FFFFF8E1"
+                    
+                    AllowDrop="True"
+                    DragEnter="Basket_DragEnter"
+                    Drop="Basket_Drop"
+                    >
                 <Grid Margin="10">
                     <Grid.RowDefinitions>
                         <RowDefinition Height="Auto"/>

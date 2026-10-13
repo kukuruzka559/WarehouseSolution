@@ -194,6 +194,42 @@ namespace WarehouseApp.Pages
         private void List_MouseDown(object sender, MouseButtonEventArgs e)
             => LogStatus("[Bubble] ListView.MouseDown");
 
+
+
+
+
+        // ============== Drag&Drop: товар из таблицы → корзина ==============
+        private void Basket_DragEnter(object sender, DragEventArgs e)
+        {
+            // Разрешаем drop только если тащим наш Product
+            if (e.Data.GetDataPresent(typeof(Product)))
+            {
+                e.Effects = DragDropEffects.Copy;
+            }
+            else
+            {
+                e.Effects = DragDropEffects.None;
+            }
+            e.Handled = true;
+        }
+
+        private void Basket_Drop(object sender, DragEventArgs e)
+        {
+            if (e.Data.GetDataPresent(typeof(Product)))
+            {
+                var p = e.Data.GetData(typeof(Product)) as Product;
+                if (p != null)
+                {
+                    TryAddToBasket(p); // откроется окно ввода количества
+                }
+            }
+            e.Handled = true;
+        }
+
+
+
+
+
         // ============== Прямой вызов команды ==============
         private void DirectExport_Click(object sender, RoutedEventArgs e)
             => MyCommands.ExportCommand.Execute(null, this);
