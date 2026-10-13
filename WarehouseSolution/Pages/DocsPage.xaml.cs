@@ -27,6 +27,8 @@ namespace WarehouseApp.Pages
     {
         private string _initialFile;
 
+        private string _rawText = "";
+
         public DocsPage() { InitializeComponent(); }
         public DocsPage(string file) : this() { _initialFile = file; }
 
@@ -67,26 +69,25 @@ namespace WarehouseApp.Pages
         // Форматирование txt на лету
         private void LoadTxt_Click(object sender, RoutedEventArgs e)
         {
-            string path = "Data/SampleDocument.txt";
-            if (!File.Exists(path))
+            var dlg = new Microsoft.Win32.OpenFileDialog
             {
-                MessageBox.Show("Файл не найден: " + path);
-                return;
-            }
-            //string text = File.ReadAllText(path, Encoding.GetEncoding(1251));
-            string text = File.ReadAllText(path);
-            txtHost.Document = BuildFlow(text);
+                Title = "Выберите текстовый файл",
+                Filter = "Текстовые файлы (*.txt)|*.txt|Все файлы (*.*)|*.*"
+            };
+            if (dlg.ShowDialog() != true) return;
+
+            _rawText = File.ReadAllText(dlg.FileName);
+            txtHost.Document = BuildFlow(_rawText);
         }
 
         private void LoadStream_Click(object sender, RoutedEventArgs e)
         {
             using (var fs = File.OpenRead("Data/SampleDocument.txt"))
-            //using (var sr = new StreamReader(fs, Encoding.GetEncoding(1251)))
             using (var sr = new StreamReader(fs))
             {
-                string text = sr.ReadToEnd();
-                txtHost.Document = BuildFlow(text);
+                _rawText = sr.ReadToEnd(); // ← запоминаем
             }
+            txtHost.Document = BuildFlow(_rawText);
         }
 
         private FlowDocument BuildFlow(string text)
@@ -129,6 +130,52 @@ namespace WarehouseApp.Pages
         {
             if (string.IsNullOrEmpty(query)) return;
             MessageBox.Show($"Поиск «{query}» выполнен (демо).");
+        }
+
+        // ============== Find / Replace ==============
+
+        private void Find_Click(object sender, RoutedEventArgs e)
+        {
+            if (string.IsNullOrEmpty(txtFind.Text))
+            {
+                MessageBox.Show("Введите текст для поиска.");
+                return;
+            }
+
+            int count = 0, idx = 0;
+            while ((idx = _rawText.IndexOf(txtFind.Text, idx,
+                       System.StringComparison.OrdinalIgnoreCase)) != -1)
+            {
+                count++;
+                idx += txtFind.Text.Length;
+            }
+
+            MessageBox.Show($"Найдено вхождений: {count}", "Поиск",
+                MessageBoxButton.OK, MessageBoxImage.Information);
+        }
+
+        private void ReplaceAll_Click(object sender, RoutedEventArgs e)
+        {
+            if (string.IsNullOrEmpty(txtFind.Text))
+            {
+                MessageBox.Show("Введите текст для поиска.");
+                return;
+            }
+
+            // Простейшая замена в строке — форматирование документа пересобирается с нуля
+            string newText = _rawText.Replace(txtFind.Text, txtReplace.Text);
+
+            if (newText == _rawText)
+            {
+                MessageBox.Show("Ничего не найдено.", "Замена");
+                return;
+            }
+
+            _rawText = newText;
+            txtHost.Document = BuildFlow(_rawText); // перерисовываем документ
+
+            MessageBox.Show("Замена выполнена.", "Замена",
+                MessageBoxButton.OK, MessageBoxImage.Information);
         }
     }
 }

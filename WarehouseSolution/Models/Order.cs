@@ -38,7 +38,9 @@ namespace WarehouseApp.Models
         public decimal TotalPrice => Items.Sum(i => i.LineTotal);
 
         /// <summary>Короткое описание для отображения в списках.</summary>
-        public string ShortInfo => $"№{Id} — {Customer} ({Items.Count} поз., {TotalPrice:N0} ₽)";
+        public string ShortInfo => $"№{Id} — {Customer} ({Items.Count} поз., {TotalPrice:N0} Р.)";
+
+        public override string ToString() => $"№{Id} — {Customer} — {TotalPrice:N0} Р. [{StatusText}]";
 
         /// <summary>Добавить товар в заказ и сразу пересчитать сумму.</summary>
         public void AddItem(Product p, int qty)

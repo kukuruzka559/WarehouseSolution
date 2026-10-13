@@ -5,82 +5,92 @@
 
     <TabControl Margin="10">
         <TabItem Header="Форматирование">
-            <FlowDocumentScrollViewer>
-                <FlowDocument ColumnWidth="380" ColumnGap="25"
-                              ColumnRuleWidth="2" ColumnRuleBrush="#FF1E90FF"
-                              IsOptimalParagraphEnabled="True"
-                              FontFamily="Segoe UI">
-                    <Paragraph FontSize="18" FontWeight="Bold" TextAlignment="Center">
-                        Правила складского учёта
-                    </Paragraph>
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
 
-                    <Paragraph>
-                        <Bold>Жирный</Bold> ,
-                        <Italic>курсив</Italic> ,
-                        <Underline>подчёркнутый</Underline> ,
-                        <Run Foreground="Red">красный</Run> .
-                    </Paragraph>
+                
 
-                    <Section FontSize="14" FontWeight="Bold" Foreground="#FF1565C0">
-                        <Paragraph>Раздел 1. Приём товара</Paragraph>
-                    </Section>
-                    <Paragraph>Приём осуществляется по накладной...</Paragraph>
+                <!-- Документ -->
+                <FlowDocumentScrollViewer Grid.Row="1" x:Name="mainDoc">
+                    <FlowDocument ColumnWidth="380" ColumnGap="25"
+                          ColumnRuleWidth="2" ColumnRuleBrush="#FF1E90FF"
+                          IsOptimalParagraphEnabled="True"
+                          FontFamily="Segoe UI">
+                        <Paragraph FontSize="18" FontWeight="Bold" TextAlignment="Center">
+                            Правила складского учёта
+                        </Paragraph>
 
-                    <Section FontSize="14" FontWeight="Bold" Foreground="#FF1565C0">
-                        <Paragraph>Раздел 2. Отгрузка</Paragraph>
-                    </Section>
-                    <Paragraph>Отгрузка выполняется после оплаты...</Paragraph>
+                        <Paragraph>
+                            <Bold>Жирный</Bold> ,
+                            <Italic>курсив</Italic> ,
+                            <Underline>подчёркнутый</Underline> ,
+                            <Run Foreground="Red">красный</Run> .
+                        </Paragraph>
 
-                    <List MarkerStyle="Decimal" FontFamily="Arial">
-                        <ListItem>
-                            <Paragraph>Проверить накладную</Paragraph>
-                        </ListItem>
-                        <ListItem>
-                            <Paragraph>Осмотреть упаковку</Paragraph>
-                        </ListItem>
-                        <ListItem>
-                            <Paragraph>Сверить количество</Paragraph>
-                        </ListItem>
-                    </List>
+                        <Section FontSize="14" FontWeight="Bold" Foreground="#FF1565C0">
+                            <Paragraph>Раздел 1. Приём товара</Paragraph>
+                        </Section>
+                        <Paragraph>Приём осуществляется по накладной...</Paragraph>
 
-                    <Table CellSpacing="0" BorderBrush="Black" BorderThickness="1">
-                        <Table.Columns>
-                            <TableColumn Width="80"/>
-                            <TableColumn Width="120"/>
-                        </Table.Columns>
-                        <TableRowGroup>
-                            <TableRow Background="#FFE0E0FF" FontWeight="Bold">
-                                <TableCell>
-                                    <Paragraph>Артикул</Paragraph>
-                                </TableCell>
-                                <TableCell>
-                                    <Paragraph>Кол-во</Paragraph>
-                                </TableCell>
-                            </TableRow>
-                            <TableRow>
-                                <TableCell>
-                                    <Paragraph>A-001</Paragraph>
-                                </TableCell>
-                                <TableCell>
-                                    <Paragraph>15</Paragraph>
-                                </TableCell>
-                            </TableRow>
-                            <TableRow Background="#FFF5F5F5">
-                                <TableCell>
-                                    <Paragraph>B-002</Paragraph>
-                                </TableCell>
-                                <TableCell>
-                                    <Paragraph>30</Paragraph>
-                                </TableCell>
-                            </TableRow>
-                        </TableRowGroup>
-                    </Table>
+                        <Section FontSize="14" FontWeight="Bold" Foreground="#FF1565C0">
+                            <Paragraph>Раздел 2. Отгрузка</Paragraph>
+                        </Section>
+                        <Paragraph>Отгрузка выполняется после оплаты...</Paragraph>
 
-                    <Paragraph FontFamily="/Fonts/#Retrogression, Segoe UI" FontSize="16">
-                        Пу-пу-пу-пу... Локальный шрифт
-                    </Paragraph>
-                </FlowDocument>
-            </FlowDocumentScrollViewer>
+                        <List MarkerStyle="Decimal" FontFamily="Arial">
+                            <ListItem>
+                                <Paragraph>Проверить накладную</Paragraph>
+                            </ListItem>
+                            <ListItem>
+                                <Paragraph>Осмотреть упаковку</Paragraph>
+                            </ListItem>
+                            <ListItem>
+                                <Paragraph>Сверить количество</Paragraph>
+                            </ListItem>
+                        </List>
+
+                        <Table CellSpacing="0" BorderBrush="Black" BorderThickness="1">
+                            <Table.Columns>
+                                <TableColumn Width="80"/>
+                                <TableColumn Width="120"/>
+                            </Table.Columns>
+                            <TableRowGroup>
+                                <TableRow Background="#FFE0E0FF" FontWeight="Bold">
+                                    <TableCell>
+                                        <Paragraph>Артикул</Paragraph>
+                                    </TableCell>
+                                    <TableCell>
+                                        <Paragraph>Кол-во</Paragraph>
+                                    </TableCell>
+                                </TableRow>
+                                <TableRow>
+                                    <TableCell>
+                                        <Paragraph>A-001</Paragraph>
+                                    </TableCell>
+                                    <TableCell>
+                                        <Paragraph>15</Paragraph>
+                                    </TableCell>
+                                </TableRow>
+                                <TableRow Background="#FFF5F5F5">
+                                    <TableCell>
+                                        <Paragraph>B-002</Paragraph>
+                                    </TableCell>
+                                    <TableCell>
+                                        <Paragraph>30</Paragraph>
+                                    </TableCell>
+                                </TableRow>
+                            </TableRowGroup>
+                        </Table>
+
+                        <Paragraph FontFamily="/Fonts/#Retrogression, Segoe UI" FontSize="16">
+                            Пу-пу-пу-пу... Локальный шрифт
+                        </Paragraph>
+                    </FlowDocument>
+                </FlowDocumentScrollViewer>
+            </Grid>
         </TabItem>
 
         <TabItem Header="Загрузка XAML">
@@ -96,13 +106,31 @@
             <Grid>
                 <Grid.RowDefinitions>
                     <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
                     <RowDefinition Height="*"/>
                 </Grid.RowDefinitions>
-                <StackPanel Orientation="Horizontal" Margin="5">
+
+                <!-- Кнопки загрузки -->
+                <StackPanel Orientation="Horizontal" Grid.Row="0" Margin="5">
                     <Button Content="Загрузить" Click="LoadTxt_Click" Padding="10,5"/>
                     <Button Content="Из потока" Click="LoadStream_Click" Padding="10,5" Margin="5,0"/>
                 </StackPanel>
-                <FlowDocumentScrollViewer x:Name="txtHost" Grid.Row="1" Margin="5">
+
+                <!-- Панель Find/Replace -->
+                <Border Grid.Row="1" Background="#FFF5F5F5" BorderBrush="#FFCCCCCC"
+                BorderThickness="0,1,0,1" Padding="5" Margin="0,5">
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock Text="Найти:" VerticalAlignment="Center"/>
+                        <TextBox x:Name="txtFind" Width="130" Margin="5,0,0,0"/>
+                        <TextBlock Text="Заменить на:" VerticalAlignment="Center" Margin="12,0,0,0"/>
+                        <TextBox x:Name="txtReplace" Width="130" Margin="5,0,0,0"/>
+                        <Button Content="Найти" Click="Find_Click" Padding="10,3" Margin="12,0,0,0"/>
+                        <Button Content="Заменить всё" Click="ReplaceAll_Click" Padding="10,3" Margin="5,0,0,0"/>
+                    </StackPanel>
+                </Border>
+
+                <!-- Документ -->
+                <FlowDocumentScrollViewer Grid.Row="2" x:Name="txtHost" Margin="5">
                     <FlowDocument x:Name="txtFlow" FontSize="14"/>
                 </FlowDocumentScrollViewer>
             </Grid>

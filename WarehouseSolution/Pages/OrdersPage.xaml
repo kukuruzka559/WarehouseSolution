@@ -5,67 +5,61 @@
       Title="Заказы" Background="White">
 
     <TabControl Margin="10">
-        <TabItem Header="Круговой контейнер">
+        <!-- ========== 1. Кругом (CircularPanel) ========== -->
+        <TabItem Header="Кругом">
             <Border Background="#FFF5F5F5" CornerRadius="8" Margin="10">
-                <ctrl:CircularPanel>
-                    <Button Content="Заказ №1" Padding="15"/>
-                    <Button Content="Заказ №2" Padding="15"/>
-                    <Button Content="Заказ №3" Padding="15"/>
-                    <Button Content="Заказ №4" Padding="15"/>
-                    <Button Content="Заказ №5" Padding="15"/>
-                    <Button Content="Заказ №6" Padding="15"/>
-                    <Button Content="Заказ №7" Padding="15"/>
-                </ctrl:CircularPanel>
+                <ScrollViewer HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto">
+                    <ctrl:CircularPanel x:Name="circularHost"/>
+                </ScrollViewer>
             </Border>
         </TabItem>
 
-        <TabItem Header="Список (автонумерация)">
-            <ScrollViewer Margin="10">
-                <FlowDocumentScrollViewer>
-                    <FlowDocument FontFamily="Segoe UI" FontSize="14">
-                        <Paragraph FontWeight="Bold" FontSize="18">
-                            Список текущих заказов
-                        </Paragraph>
-                        <List MarkerStyle="Decimal">
-                            <ListItem>
-                                <Paragraph>Заказ №1001 — ООО «Ромашка»</Paragraph>
-                            </ListItem>
-                            <ListItem>
-                                <Paragraph>Заказ №1002 — ИП Иванов</Paragraph>
-                            </ListItem>
-                            <ListItem>
-                                <Paragraph>Заказ №1003 — ООО «Строй-Сервис»</Paragraph>
-                            </ListItem>
-                            <ListItem>
-                                <Paragraph>Заказ №1004 — ООО «ТехноМир»</Paragraph>
-                            </ListItem>
-                        </List>
-                    </FlowDocument>
-                </FlowDocumentScrollViewer>
-            </ScrollViewer>
+        <!-- ========== 2. Списком ========== -->
+        <TabItem Header="Списком">
+            <ListBox x:Name="lstOrders" Margin="10"
+             MouseDoubleClick="Order_DoubleClick"/>
         </TabItem>
 
-        <TabItem Header="Grid с пропорциями">
+        <!-- ========== 3. По статусам ========== -->
+        <TabItem Header="По статусам">
             <Grid Margin="10">
-                <Grid.RowDefinitions>
-                    <RowDefinition Height="2*"/>
-                    <RowDefinition Height="1*"/>
-                </Grid.RowDefinitions>
                 <Grid.ColumnDefinitions>
-                    <ColumnDefinition Width="2*"/>
-                    <ColumnDefinition Width="1*"/>
+                    <ColumnDefinition/>
+                    <ColumnDefinition/>
+                    <ColumnDefinition/>
+                    <ColumnDefinition/>
                 </Grid.ColumnDefinitions>
-                <Border Grid.Row="0" Grid.Column="0" Background="LightPink" Margin="2">
-                    <TextBlock Text="Ожидают" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+
+                <Border Grid.Column="0" Background="#FFFFEBEE" Margin="3" CornerRadius="5" Padding="5">
+                    <DockPanel>
+                        <TextBlock DockPanel.Dock="Top" Text="Ожидает" FontWeight="Bold"
+                                   HorizontalAlignment="Center" Margin="0,0,0,5"/>
+                        <ListBox x:Name="lstPending" MouseDoubleClick="Order_DoubleClick"/>
+                    </DockPanel>
                 </Border>
-                <Border Grid.Row="0" Grid.Column="1" Background="LightGreen" Margin="2">
-                    <TextBlock Text="В пути" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+
+                <Border Grid.Column="1" Background="#FFFFF8E1" Margin="3" CornerRadius="5" Padding="5">
+                    <DockPanel>
+                        <TextBlock DockPanel.Dock="Top" Text="В работе" FontWeight="Bold"
+                                   HorizontalAlignment="Center" Margin="0,0,0,5"/>
+                        <ListBox x:Name="lstInProgress" MouseDoubleClick="Order_DoubleClick"/>
+                    </DockPanel>
                 </Border>
-                <Border Grid.Row="1" Grid.Column="0" Background="LightBlue" Margin="2">
-                    <TextBlock Text="Доставлено" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+
+                <Border Grid.Column="2" Background="#FFE8F5E9" Margin="3" CornerRadius="5" Padding="5">
+                    <DockPanel>
+                        <TextBlock DockPanel.Dock="Top" Text="Доставлен" FontWeight="Bold"
+                                   HorizontalAlignment="Center" Margin="0,0,0,5"/>
+                        <ListBox x:Name="lstDelivered" MouseDoubleClick="Order_DoubleClick"/>
+                    </DockPanel>
                 </Border>
-                <Border Grid.Row="1" Grid.Column="1" Background="Khaki" Margin="2">
-                    <TextBlock Text="Отменено" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+
+                <Border Grid.Column="3" Background="#FFEFEBE9" Margin="3" CornerRadius="5" Padding="5">
+                    <DockPanel>
+                        <TextBlock DockPanel.Dock="Top" Text="Отменён" FontWeight="Bold"
+                                   HorizontalAlignment="Center" Margin="0,0,0,5"/>
+                        <ListBox x:Name="lstCancelled" MouseDoubleClick="Order_DoubleClick"/>
+                    </DockPanel>
                 </Border>
             </Grid>
         </TabItem>
