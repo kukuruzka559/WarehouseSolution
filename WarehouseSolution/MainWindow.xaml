@@ -91,6 +91,6 @@
         </StatusBar>
 
         <!-- Frame для страниц -->
-        <Frame x:Name="MainFrame" NavigationUIVisibility="Hidden"/>
+        <Frame x:Name="MainFrame" NavigationUIVisibility="Visible"/>
     </DockPanel>
 </Window>

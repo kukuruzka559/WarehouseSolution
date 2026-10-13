@@ -85,7 +85,7 @@
                             </TableRowGroup>
                         </Table>
 
-                        <Paragraph FontFamily="/Fonts/#Retrogression, Segoe UI" FontSize="16">
+                        <Paragraph FontFamily="/Fonts/#Retrogression, Segoe UI" FontSize="24">
                             Пу-пу-пу-пу... Локальный шрифт
                         </Paragraph>
                     </FlowDocument>

@@ -39,7 +39,7 @@
             <Border Grid.Column="0" Margin="5" CornerRadius="8"
                     Background="{StaticResource PageRadial}">
                 <Viewbox Margin="20">
-                    <TextBlock x:Name="animText" Text="СКЛАД" FontSize="80" FontWeight="Bold">
+                    <TextBlock x:Name="animText" Text="СКЛАД" FontFamily="/Fonts/#Retrogression, Segoe UI" FontSize="80" FontWeight="Bold">
                         <TextBlock.Foreground>
                             <ImageBrush ImageSource="/Images/rose.png" Opacity="0.9"/>
                         </TextBlock.Foreground>
