@@ -102,7 +102,7 @@
             <WebBrowser x:Name="htmlBrowser" Initialized="HtmlBrowser_Initialized"/>
         </TabItem>
 
-        <TabItem Header="TXT на лету">
+        <!--<TabItem Header="TXT на лету">
             <Grid>
                 <Grid.RowDefinitions>
                     <RowDefinition Height="Auto"/>
@@ -110,13 +110,13 @@
                     <RowDefinition Height="*"/>
                 </Grid.RowDefinitions>
 
-                <!-- Кнопки загрузки -->
+                --><!-- Кнопки загрузки --><!--
                 <StackPanel Orientation="Horizontal" Grid.Row="0" Margin="5">
                     <Button Content="Загрузить" Click="LoadTxt_Click" Padding="10,5"/>
                     <Button Content="Из потока" Click="LoadStream_Click" Padding="10,5" Margin="5,0"/>
                 </StackPanel>
 
-                <!-- Панель Find/Replace -->
+                --><!-- Панель Find/Replace --><!--
                 <Border Grid.Row="1" Background="#FFF5F5F5" BorderBrush="#FFCCCCCC"
                 BorderThickness="0,1,0,1" Padding="5" Margin="0,5">
                     <StackPanel Orientation="Horizontal">
@@ -129,15 +129,66 @@
                     </StackPanel>
                 </Border>
 
-                <!-- Документ -->
+                --><!-- Документ --><!--
                 <FlowDocumentScrollViewer Grid.Row="2" x:Name="txtHost" Margin="5">
+                    <FlowDocument x:Name="txtFlow" FontSize="14"/>
+                </FlowDocumentScrollViewer>
+            </Grid>
+        </TabItem>-->
+
+        <TabItem Header="TXT на лету">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="200"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+
+                <!-- Кнопки загрузки -->
+                <StackPanel Grid.Row="0" Grid.ColumnSpan="2" Orientation="Horizontal" Margin="5">
+                    <Button Content="Загрузить" Click="LoadTxt_Click" Padding="10,5"/>
+                    <Button Content="Из потока" Click="LoadStream_Click" Padding="10,5" Margin="5,0"/>
+                </StackPanel>
+
+                <!-- Панель Find/Replace (как было) -->
+                <Border Grid.Row="1" Grid.ColumnSpan="2" Background="#FFF5F5F5" BorderBrush="#FFCCCCCC"
+                BorderThickness="0,1,0,1" Padding="5" Margin="0,5">
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock Text="Найти:" VerticalAlignment="Center"/>
+                        <TextBox x:Name="txtFind" Width="130" Margin="5,0,0,0"/>
+                        <TextBlock Text="Заменить на:" VerticalAlignment="Center" Margin="12,0,0,0"/>
+                        <TextBox x:Name="txtReplace" Width="130" Margin="5,0,0,0"/>
+                        <Button Content="Найти" Click="Find_Click" Padding="10,3" Margin="12,0,0,0"/>
+                        <Button Content="Заменить всё" Click="ReplaceAll_Click" Padding="10,3" Margin="5,0,0,0"/>
+                    </StackPanel>
+                </Border>
+
+                <!-- Оглавление слева -->
+                <Border Grid.Row="2" Grid.Column="0" BorderBrush="#FFCCCCCC" BorderThickness="0,0,1,0"
+                Background="#FFFAFAFA">
+                    <DockPanel>
+                        <TextBlock DockPanel.Dock="Top" Text="Оглавление"
+                           FontWeight="Bold" Padding="8,6" Background="#FFEEEEEE"/>
+                        <ListBox x:Name="lstToc"
+                         SelectionChanged="lstToc_SelectionChanged"
+                         BorderThickness="0" Background="Transparent"
+                         FontSize="12"/>
+                    </DockPanel>
+                </Border>
+
+                <!-- Документ -->
+                <FlowDocumentScrollViewer Grid.Row="2" Grid.Column="1" x:Name="txtHost" Margin="5">
                     <FlowDocument x:Name="txtFlow" FontSize="14"/>
                 </FlowDocumentScrollViewer>
             </Grid>
         </TabItem>
 
         <!-- ========== 5. Отчёт по проекту ========== -->
-        <TabItem Header="Отчёт по проекту">
+        <!--<TabItem Header="Отчёт по проекту">
             <FlowDocumentScrollViewer>
                 <FlowDocument FontFamily="Segoe UI" FontSize="13" ColumnWidth="600">
                     <Paragraph FontSize="20" FontWeight="Bold" TextAlignment="Center"
@@ -150,7 +201,7 @@
                 и назначение использованных компонентов.
                     </Paragraph>
 
-                    <!-- ============ ЭТАП 1 ============ -->
+                    --><!-- ============ ЭТАП 1 ============ --><!--
                     <Section Foreground="#FF1565C0" FontSize="16" FontWeight="Bold">
                         <Paragraph>Этап 1. Основные элементы WPF</Paragraph>
                     </Section>
@@ -239,7 +290,7 @@
                         </ListItem>
                     </List>
 
-                    <!-- ============ ЭТАП 2 ============ -->
+                    --><!-- ============ ЭТАП 2 ============ --><!--
                     <Section Foreground="#FF1565C0" FontSize="16" FontWeight="Bold">
                         <Paragraph>Этап 2. События и команды</Paragraph>
                     </Section>
@@ -322,7 +373,7 @@
                         </ListItem>
                     </List>
 
-                    <!-- ============ ЭТАП 3 ============ -->
+                    --><!-- ============ ЭТАП 3 ============ --><!--
                     <Section Foreground="#FF1565C0" FontSize="16" FontWeight="Bold">
                         <Paragraph>Этап 3. Ресурсы</Paragraph>
                     </Section>
@@ -360,6 +411,6 @@
                     </Paragraph>
                 </FlowDocument>
             </FlowDocumentScrollViewer>
-        </TabItem>
+        </TabItem>-->
     </TabControl>
 </Page>

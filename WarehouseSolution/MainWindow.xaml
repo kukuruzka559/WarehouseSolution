@@ -9,7 +9,7 @@
         Closing="Window_Closing"
         KeyDown="Window_KeyDown">
 
-    <!-- Привязка команд в разметке -->
+    <!-- Привязка команд в разметке пункт 8--> 
     <Window.CommandBindings>
         <CommandBinding Command="ApplicationCommands.Open"
                         Executed="Open_Executed" CanExecute="Open_CanExecute"/>
