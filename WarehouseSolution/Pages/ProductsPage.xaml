@@ -30,7 +30,7 @@
                     Margin="0,0,10,0">
                 <ListView x:Name="lstProducts"
                           MouseDoubleClick="List_DoubleClick"
-                          
+                           PreviewMouseMove="List_PreviewMouseMove"
                           
                           
                     

@@ -188,8 +188,8 @@ namespace WarehouseApp.Pages
         {
             if (e.LeftButton != MouseButtonState.Pressed) return;
             var pos = e.GetPosition(null);
-            if (Math.Abs(pos.X - _dragStart.X) < 5 &&
-                Math.Abs(pos.Y - _dragStart.Y) < 5) return;
+            //if (Math.Abs(pos.X - _dragStart.X) < 5 &&
+            //    Math.Abs(pos.Y - _dragStart.Y) < 5) return;
 
             if (lstProducts.SelectedItem is Product p)
                 DragDrop.DoDragDrop(lstProducts, p, DragDropEffects.Copy);
