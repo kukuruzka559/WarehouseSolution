@@ -16,6 +16,8 @@ namespace WarehouseApp.Pages
             DrawImages();
         }
 
+        bool isOpenDoterWindow = false;
+
         // GeometryDrawing — график sin/cos
         //private void DrawChart()
         //{
@@ -287,6 +289,18 @@ namespace WarehouseApp.Pages
             di.Freeze();
             imageDrawingHost.Source = di;
             imageDrawingHost.Stretch = Stretch.None;
+        }
+
+        private void Button_Click_Open(object sender, RoutedEventArgs e)
+        {
+            if (!isOpenDoterWindow)
+            {
+                isOpenDoterWindow = true;
+                var dotWindow = new WarehouseApp.Windows.Window1();
+                dotWindow.Show();
+            }
+            
+
         }
     }
 }

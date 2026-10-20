@@ -17,5 +17,7 @@
         <Border Grid.Row="2" BorderBrush="Black" BorderThickness="1" Margin="5">
             <Image x:Name="imageDrawingHost"/>
         </Border>
+
+        <Button Click="Button_Click_Open" Content="Открыть дочеренее окно"/>
     </Grid>
 </Page>

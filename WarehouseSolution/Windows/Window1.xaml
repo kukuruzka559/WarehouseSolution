@@ -5,8 +5,12 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:WarehouseApp.Windows"
         mc:Ignorable="d"
-        Title="Window1" Height="450" Width="800">
-    <Grid>
+        Title="(Полный экран)"
+        Height="450" Width="800"
         
+        WindowState="Maximized" WindowStyle="None" Background="Black"
+        >
+    <Grid>
+        <Image x:Name="imgHost" Stretch="Uniform"/>
     </Grid>
 </Window>
