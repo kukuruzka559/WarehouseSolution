@@ -37,23 +37,36 @@
 
             <!-- Анимированный текст с текстурой -->
             <Border Grid.Column="0" Margin="5" CornerRadius="8"
-                    Background="{StaticResource PageRadial}">
-                <Viewbox Margin="20">
+                    Background="{StaticResource PageRadial}" HorizontalAlignment="Center">
+                <Viewbox Margin="20" HorizontalAlignment="Center" VerticalAlignment="Center">
                     <TextBlock x:Name="animText" Text="СКЛАД" FontFamily="/Fonts/#Retrogression, Segoe UI" FontSize="80" FontWeight="Bold">
                         <TextBlock.Foreground>
                             <ImageBrush ImageSource="/Images/rose.png" Opacity="0.9"/>
                         </TextBlock.Foreground>
                         <TextBlock.RenderTransform>
-                            <RotateTransform x:Name="rotTrans" Angle="0"/>
+                            <ScaleTransform x:Name="scaleTrans" ScaleX ="1" ScaleY="1"></ScaleTransform>
+                            <!--<RotateTransform x:Name="rotTrans" Angle="0"/>-->
                         </TextBlock.RenderTransform>
                         <TextBlock.Triggers>
                             <EventTrigger RoutedEvent="TextBlock.MouseEnter">
                                 <BeginStoryboard>
                                     <Storyboard>
-                                        <DoubleAnimation Storyboard.TargetName="rotTrans"
+                                        <!--<DoubleAnimation Storyboard.TargetName="rotTrans"
                                             Storyboard.TargetProperty="Angle"
                                             From="0" To="10" Duration="0:0:0.6"
-                                            AutoReverse="True" RepeatBehavior="3x"/>
+                                            AutoReverse="True" RepeatBehavior="3x"/>-->
+                                        
+                                        <!-- Увеличение по ширине (ScaleX) -->
+                                        <DoubleAnimation Storyboard.TargetName="scaleTrans"
+            Storyboard.TargetProperty="ScaleX"
+            From="1" To="1.15" Duration="0:0:0.6"
+            AutoReverse="True" RepeatBehavior="3x"/>
+
+                                        <!-- Увеличение по высоте (ScaleY) -->
+                                        <DoubleAnimation Storyboard.TargetName="scaleTrans"
+            Storyboard.TargetProperty="ScaleY"
+            From="1" To="1.15" Duration="0:0:0.6"
+            AutoReverse="True" RepeatBehavior="3x"/>
                                     </Storyboard>
                                 </BeginStoryboard>
                             </EventTrigger>

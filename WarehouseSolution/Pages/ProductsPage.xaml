@@ -46,7 +46,7 @@
                         <GridView>
                             <GridViewColumn Header="Код"     Width="50"  DisplayMemberBinding="{Binding Id}"/>
                             <GridViewColumn Header="Товар"   Width="180" DisplayMemberBinding="{Binding Name}"/>
-                            <GridViewColumn Header="Цена, ₽" Width="90"  DisplayMemberBinding="{Binding Price}"/>
+                            <GridViewColumn Header="Цена, р." Width="90"  DisplayMemberBinding="{Binding Price}"/>
                             <GridViewColumn Header="Остаток" Width="80"  DisplayMemberBinding="{Binding Quantity}"/>
                         </GridView>
                     </ListView.View>
@@ -95,7 +95,7 @@
                     <StackPanel Grid.Row="4" Orientation="Horizontal"
                                 HorizontalAlignment="Right">
                         <Button Content="Очистить" Padding="10,5" Click="ClearBasket_Click"/>
-                        <Button Content="✔ Оформить заказ" Padding="10,5" Margin="5,0,0,0"
+                        <Button Content="Оформить заказ" Padding="10,5" Margin="5,0,0,0"
                                 FontWeight="Bold" Background="#FF4CAF50" Foreground="White"
                                 Click="PlaceOrder_Click"/>
                     </StackPanel>

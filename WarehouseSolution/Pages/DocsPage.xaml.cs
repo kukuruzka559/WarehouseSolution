@@ -105,7 +105,7 @@ namespace WarehouseApp.Pages
                 string line = raw.TrimEnd('\r');
                 if (string.IsNullOrWhiteSpace(line)) continue;
 
-                if (line.Length > 2 && char.IsDigit(line[0]) && line[1] == '.')
+                if (line.Length > 2 && char.IsDigit(line[0]) && (line[1] == '.' || line[2] == '.'))
                 {
                     inList = true;
                     list.ListItems.Add(
