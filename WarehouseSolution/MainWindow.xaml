@@ -12,11 +12,14 @@
     <!-- Привязка команд в разметке пункт 8--> 
     <Window.CommandBindings>
         <CommandBinding Command="ApplicationCommands.Open"
-                        Executed="Open_Executed" CanExecute="Open_CanExecute"/>
+                        Executed="Import_Executed"/>
         <CommandBinding Command="ApplicationCommands.Save"
                         Executed="Save_Executed" CanExecute="Save_CanExecute"/>
         <CommandBinding Command="ApplicationCommands.Find"
                         Executed="Find_Executed"/>
+        
+        
+        
         <CommandBinding Command="my:MyCommands.AddProductCommand"
                         Executed="AddProduct_Executed"/>
         <CommandBinding Command="my:MyCommands.ExportCommand"
@@ -67,6 +70,9 @@
         <!-- Панель инструментов -->
         <ToolBarTray DockPanel.Dock="Top">
             <ToolBar>
+                
+                
+
                 <Button Command="ApplicationCommands.Open" Width="30"
                         Content="{StaticResource OpenIcon}"/>
                 <Button Command="ApplicationCommands.Save" Width="30"

@@ -10,20 +10,23 @@ namespace WarehouseApp.Controls
     /// <summary>Кнопка с пользовательским маршрутизируемым событием Tap.</summary>
     public class MyButton : Button
     {
-        public static readonly RoutedEvent TapEvent = EventManager.RegisterRoutedEvent(
-            "Tap", RoutingStrategy.Bubble,
+        // 1. РЕГИСТРАЦИЯ СОБЫТИЯ
+        public static readonly RoutedEvent CustomClickEvent = EventManager.RegisterRoutedEvent(
+            "CustomClick", RoutingStrategy.Bubble,
             typeof(RoutedEventHandler), typeof(MyButton));
 
-        public event RoutedEventHandler Tap
+        // 2. ОБЁРТКА (чтобы можно было писать CustomClick="..." в XAML)
+        public event RoutedEventHandler CustomClick
         {
-            add { AddHandler(TapEvent, value); }
-            remove { RemoveHandler(TapEvent, value); }
+            add { AddHandler(CustomClickEvent, value); }
+            remove { RemoveHandler(CustomClickEvent, value); }
         }
 
+        // 3. ВЫЗОВ
         protected override void OnClick()
         {
-            base.OnClick();
-            RaiseEvent(new RoutedEventArgs(TapEvent, this));
+            base.OnClick(); // Вызываем обычный клик
+            RaiseEvent(new RoutedEventArgs(CustomClickEvent, this)); // Выстреливаем наше событие
         }
     }
 }

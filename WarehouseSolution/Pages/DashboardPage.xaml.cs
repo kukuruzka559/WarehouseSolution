@@ -33,5 +33,15 @@ namespace WarehouseApp.Pages
             NavigationService?.Navigate(new DocsPage());
         private void GoCharts_Click(object sender, RoutedEventArgs e) =>
             NavigationService?.Navigate(new AnalyticsPage());
+
+
+        //обработчик моего кастомного события 
+        private void MyButton_CustomClick(object sender, RoutedEventArgs e)
+        {
+            MessageBox.Show("Сработало мое пользовательское событие CustomClick!",
+                            "Кастомное событие",
+                            MessageBoxButton.OK,
+                            MessageBoxImage.Information);
+        }
     }
 }

@@ -1,8 +1,12 @@
 ﻿<Page x:Class="WarehouseApp.Pages.DashboardPage"
       xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
       xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      
+      xmlns:ctrl="clr-namespace:WarehouseApp.Controls"
+      
       Title="Главная" Background="Transparent">
 
+    
     <Page.Resources>
         <RadialGradientBrush x:Key="PageRadial" GradientOrigin="0.3,0.3">
             <GradientStop Color="#FFFFE4B5" Offset="0"/>
@@ -98,8 +102,19 @@
                         <TextBlock x:Name="txtRevenue"  Foreground="White" Margin="0,5"     FontSize="14"/>
                         <TextBlock Text="Наведи мышь на блок" Foreground="White"
                                    Margin="0,15,0,0" FontStyle="Italic"/>
+
+                        <!-- КАСТОМНАЯ КНОПКА. CustomClick -->
+                        <ctrl:MyButton Content="⭐ Спец. действие" 
+               Padding="10,5" Margin="5,0" 
+               CustomClick="MyButton_CustomClick" 
+               Background="Gold"/>
                     </StackPanel>
+                    
+                    
+                    
                 </ScrollViewer>
+                
+                
             </Border>
         </Grid>
 

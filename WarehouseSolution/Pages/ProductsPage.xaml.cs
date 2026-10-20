@@ -21,9 +21,24 @@ namespace WarehouseApp.Pages
             lstProducts.ItemsSource = _store.Products;
             RefreshBasket();
 
-            // Маршрутизация событий — вывод в статусбар (см. ниже)
-            PreviewMouseDown += (s, e) => LogStatus("[Tunnel] ProductsPage.PreviewMouseDown");
-            MouseDown += (s, e) => LogStatus("[Bubble] ProductsPage.MouseDown");
+            // Уровень 1: Сама страница
+            this.PreviewMouseDown += (s, e) => LogEvent("Туннель", "Страница (Page)");
+            this.MouseDown += (s, e) => LogEvent("Пузырёк", "Страница (Page)");
+
+            // Уровень 2: Главная сетка
+            MainGrid.PreviewMouseDown += (s, e) => LogEvent("Туннель", "Главная сетка (Grid)");
+            MainGrid.MouseDown += (s, e) => LogEvent("Пузырёк", "Главная сетка (Grid)");
+
+            // Уровень 3: Список товаров (он внутри сетки)
+            lstProducts.PreviewMouseDown += (s, e) => LogEvent("Туннель", "Список (ListView)");
+            lstProducts.MouseDown += (s, e) => LogEvent("Пузырёк", "Список (ListView)");
+        }
+
+        // Метод для вывода в консоль
+        private void LogEvent(string phase, string elementName)
+        {
+            System.Diagnostics.Debug.WriteLine($"[{phase}] {elementName}");
+            System.Console.WriteLine($"[{phase}] {elementName}");
         }
 
         // ============== Вспомогательное ==============
@@ -37,10 +52,10 @@ namespace WarehouseApp.Pages
         {
             // Превращаем позиции заказа в строки для ListBox
             var lines = _basket.Items
-                .Select(i => $"{i.Product.Name} × {i.Quantity} = {i.LineTotal:N0} ₽")
+                .Select(i => $"{i.Product.Name} × {i.Quantity} = {i.LineTotal:N0} р.")
                 .ToList();
             lstBasket.ItemsSource = lines;
-            lblTotal.Text = $"Итого: {_basket.TotalPrice:N0} ₽";
+            lblTotal.Text = $"Итого: {_basket.TotalPrice:N0} р.";
         }
 
         // ============== CRUD товаров ==============
@@ -161,7 +176,7 @@ namespace WarehouseApp.Pages
             RefreshBasket();
 
             MessageBox.Show(
-                $"Заказ №{order.Id} оформлен.\nСумма: {order.TotalPrice:N0} ₽",
+                $"Заказ №{order.Id} оформлен.\nСумма: {order.TotalPrice:N0} р.",
                 "Готово", MessageBoxButton.OK, MessageBoxImage.Information);
         }
 
@@ -188,11 +203,11 @@ namespace WarehouseApp.Pages
         }
 
         // ============== Маршрутизация — событие с уровня ListView ==============
-        private void List_PreviewMouseDown(object sender, MouseButtonEventArgs e)
-            => LogStatus("[Tunnel] ListView.PreviewMouseDown");
+        //private void List_PreviewMouseDown(object sender, MouseButtonEventArgs e)
+        //    => LogStatus("[Tunnel] ListView.PreviewMouseDown");
 
-        private void List_MouseDown(object sender, MouseButtonEventArgs e)
-            => LogStatus("[Bubble] ListView.MouseDown");
+        //private void List_MouseDown(object sender, MouseButtonEventArgs e)
+        //    => LogStatus("[Bubble] ListView.MouseDown");
 
 
 
