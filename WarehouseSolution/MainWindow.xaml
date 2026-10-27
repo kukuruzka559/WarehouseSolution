@@ -5,7 +5,12 @@
         Title="WarehouseApp — Складской учёт"
         Height="700" Width="1100"
         WindowStartupLocation="CenterScreen"
+        
+        
+        
         Background="{DynamicResource AppBackgroundBrush}"
+        
+        
         Closing="Window_Closing"
         KeyDown="Window_KeyDown">
 

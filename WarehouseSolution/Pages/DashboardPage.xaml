@@ -4,9 +4,13 @@
       
       xmlns:ctrl="clr-namespace:WarehouseApp.Controls"
       
+      
+      
+      xmlns:lib="clr-namespace:LibraryResource;assembly=LibraryResource"
       Title="Главная" Background="Transparent">
 
-    
+
+    <!--локальный ресурс (на конкретную страницу)-->
     <Page.Resources>
         <RadialGradientBrush x:Key="PageRadial" GradientOrigin="0.3,0.3">
             <GradientStop Color="#FFFFE4B5" Offset="0"/>
@@ -22,13 +26,17 @@
         </Grid.RowDefinitions>
 
         <!-- Заголовок с градиентом -->
-        <Border Grid.Row="0" CornerRadius="10" Padding="20,10" Margin="0,0,0,15">
-            <Border.Background>
+        <Border Grid.Row="0" 
+                CornerRadius="10" 
+                Padding="20,10" 
+                Margin="0,0,0,15"
+                Background= "{StaticResource HeaderGradient}">
+            <!--<Border.Background>
                 <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
                     <GradientStop Color="#FF00BFFF" Offset="0"/>
                     <GradientStop Color="#FF8A2BE2" Offset="1"/>
                 </LinearGradientBrush>
-            </Border.Background>
+            </Border.Background>-->
             <TextBlock Text="Складской учёт — Панель управления"
                        FontSize="24" FontWeight="Bold" Foreground="White"/>
         </Border>
@@ -40,8 +48,13 @@
             </Grid.ColumnDefinitions>
 
             <!-- Анимированный текст с текстурой -->
+
+            <!--использование-->
             <Border Grid.Column="0" Margin="5" CornerRadius="8"
+                    
                     Background="{StaticResource PageRadial}" HorizontalAlignment="Center">
+                    
+                    
                 <Viewbox Margin="20" HorizontalAlignment="Center" VerticalAlignment="Center">
                     <TextBlock x:Name="animText" Text="СКЛАД" FontFamily="/Fonts/#Retrogression, Segoe UI" FontSize="80" FontWeight="Bold">
                         <TextBlock.Foreground>
@@ -91,7 +104,13 @@
 
             <!-- Сводка из DataStore -->
             <Border Grid.Column="1" Margin="5" Padding="15" CornerRadius="8"
+                    
+                    
+                    
                     Background="{StaticResource HeaderGradient}"
+                    
+                    
+                    
                     ToolTip="Реальная сводка из DataStore">
                 <ScrollViewer VerticalScrollBarVisibility="Auto">
                     <StackPanel>
@@ -119,10 +138,15 @@
         </Grid>
 
         <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,15">
-            <Button Content="Товары"       Padding="15,8" Margin="5" Click="GoProducts_Click"/>
-            <Button Content="Заказы"       Padding="15,8" Margin="5" Click="GoOrders_Click"/>
-            <Button Content="Документация" Padding="15,8" Margin="5" Click="GoDocs_Click"/>
-            <Button Content="Аналитика"    Padding="15,8" Margin="5" Click="GoCharts_Click"/>
+            <Button Content="Товары"       Padding="15,8" Margin="5" Click="GoProducts_Click" 
+                    Background="{StaticResource {x:Static lib:CustomResources.PanelBrushKey}}"/>
+            <Button Content="Заказы"       Padding="15,8" Margin="5" Click="GoOrders_Click"
+                    Background="{StaticResource {x:Static lib:CustomResources.PanelBrushKey}}"/>
+            <Button Content="Документация" Padding="15,8" Margin="5" Click="GoDocs_Click"
+                    Background="{StaticResource {x:Static lib:CustomResources.PanelBrushKey}}"/>
+            <Button Content="Аналитика"    Padding="15,8" Margin="5" Click="GoCharts_Click"
+                    Background="{StaticResource {x:Static lib:CustomResources.PanelBrushKey}}"/>
+
         </StackPanel>
     </Grid>
 </Page>

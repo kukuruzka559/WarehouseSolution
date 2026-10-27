@@ -10,7 +10,7 @@
     </LinearGradientBrush>
 
     <SolidColorBrush x:Key="{ComponentResourceKey TypeInTargetAssembly={x:Type local:CustomResources}, ResourceId=PanelBrush}"
-                     Color="#FFF0F8FF"/>
+                     Color="#FF66FFBD"/>
     <SolidColorBrush x:Key="{ComponentResourceKey TypeInTargetAssembly={x:Type local:CustomResources}, ResourceId=PanelBrushAlt}"
                      Color="#FFFFF0F5"/>
 </ResourceDictionary>
