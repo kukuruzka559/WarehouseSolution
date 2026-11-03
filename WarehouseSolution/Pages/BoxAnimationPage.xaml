@@ -10,9 +10,7 @@
 
     <Canvas x:Name="MainCanvas" ClipToBounds="True" SizeChanged="ParentCanvas_SizeChanged">
 
-        <!-- ======================================================= -->
         <!-- ПУНКТ 3: Фон из минимум 3-х изображений (Слои фона)     -->
-        <!-- ======================================================= -->
         <!--<Image Source="../Images/bg_layer1_sky.png" Stretch="Fill"
            HorizontalAlignment="Stretch"
            VerticalAlignment="Stretch" />-->
@@ -31,7 +29,7 @@
                Height="{Binding ElementName=MainCanvas, Path=ActualHeight}"
                Canvas.Left="0" Canvas.Top="0"/>
 
-        <!-- Текст по центру ширины с маской прозрачности -->
+        
         <Grid Width="{Binding ElementName=MainCanvas, Path=ActualWidth}" Canvas.Left="0" Canvas.Top="50">
             <TextBlock Text="Доставка посылок со склада"
                HorizontalAlignment="Center"
@@ -65,9 +63,9 @@
                 </Path.Data>
             </Path>
 
-            <!-- ======================================================= -->
-            <!-- ПУНКТ 4, 5, 7: Движущийся объект (Коробка с детализацией)-->
-            <!-- ======================================================= -->
+            
+            <!-- ПУНКТ 4, 5, 7: Движущийся объект -->
+            
             <Canvas x:Name="MovingBox" Width="140" Height="140">
 
                 <!-- ПУНКТ 4: Готовое изображение (Корпус коробки) -->
@@ -85,7 +83,7 @@
                         <EventTrigger RoutedEvent="Polygon.Loaded">
                             <BeginStoryboard>
                                 <Storyboard RepeatBehavior="Forever" AutoReverse="True">
-                                    <!-- Эффект движения/хлопанья крышки -->
+                                    <!-- Эффект хлопанья крышки -->
                                     <DoubleAnimation Storyboard.TargetName="FlapScale2"
      Storyboard.TargetProperty="ScaleY"
      From="1.2" To="0.4" Duration="0:0:0.6"/>

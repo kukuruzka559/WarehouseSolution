@@ -1,6 +1,7 @@
 ﻿using System.Linq;
 using System.Windows;
 using System.Windows.Controls;
+using System.Windows.Media;
 using WarehouseApp.Models;
 
 namespace WarehouseApp.Pages
@@ -45,6 +46,21 @@ namespace WarehouseApp.Pages
                             "Кастомное событие",
                             MessageBoxButton.OK,
                             MessageBoxImage.Information);
+        }
+
+        private void ChangeTheme_Click(object sender, RoutedEventArgs e)
+        {
+            
+            var currentBrush = Application.Current.Resources["AppBackgroundBrush"] as SolidColorBrush;
+
+            
+            Color newColor = Color.FromRgb(
+        (byte)Random.Shared.Next(256),
+        (byte)Random.Shared.Next(256),
+        (byte)Random.Shared.Next(256)
+    );
+
+            Application.Current.Resources["AppBackgroundBrush"] = new SolidColorBrush(newColor);
         }
     }
 }

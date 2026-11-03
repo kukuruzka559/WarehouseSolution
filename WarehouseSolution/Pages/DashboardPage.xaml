@@ -26,17 +26,13 @@
         </Grid.RowDefinitions>
 
         <!-- Заголовок с градиентом -->
+        <!--Статический ресурс-->
         <Border Grid.Row="0" 
                 CornerRadius="10" 
                 Padding="20,10" 
                 Margin="0,0,0,15"
                 Background= "{StaticResource HeaderGradient}">
-            <!--<Border.Background>
-                <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
-                    <GradientStop Color="#FF00BFFF" Offset="0"/>
-                    <GradientStop Color="#FF8A2BE2" Offset="1"/>
-                </LinearGradientBrush>
-            </Border.Background>-->
+            
             <TextBlock Text="Складской учёт — Панель управления"
                        FontSize="24" FontWeight="Bold" Foreground="White"/>
         </Border>
@@ -148,6 +144,8 @@
                     Background="{StaticResource {x:Static lib:CustomResources.PanelBrushKey}}"/>
             <Button Content="Проект 2"    Padding="15,8" Margin="5" Click="GoProjct2_Click"
         Background="{StaticResource {x:Static lib:CustomResources.PanelBrushKey}}"/>
+            <Button Content="Сменить цвет фона"    Padding="15,8" Margin="5" Click="ChangeTheme_Click"
+Background="{StaticResource {x:Static lib:CustomResources.PanelBrushKey}}"/>
 
         </StackPanel>
     </Grid>

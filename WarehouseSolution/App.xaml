@@ -6,7 +6,7 @@
     <Application.Resources>
 
 
-        <!--Так называемый Глобальный (на всё приложение) ресурс-->
+        <!--Глобальный (на всё приложение) ресурс-->
         <ResourceDictionary>
             
             
@@ -21,7 +21,7 @@
 
             <!--Color="{x:Static SystemColors.ControlColor}"-->
             <SolidColorBrush x:Key="AppBackgroundBrush"
-                            Color= "Azure" />
+                            Color= "Aqua" />
             <FontFamily x:Key="AppFont">Segoe UI</FontFamily>
 
             <!-- Иконки для тулбара -->
