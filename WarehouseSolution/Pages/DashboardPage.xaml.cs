@@ -34,6 +34,9 @@ namespace WarehouseApp.Pages
         private void GoCharts_Click(object sender, RoutedEventArgs e) =>
             NavigationService?.Navigate(new AnalyticsPage());
 
+        private void GoProjct2_Click(object sender, RoutedEventArgs e) =>
+            NavigationService?.Navigate(new BoxAnimationPage());
+
 
         //обработчик моего кастомного события 
         private void MyButton_CustomClick(object sender, RoutedEventArgs e)

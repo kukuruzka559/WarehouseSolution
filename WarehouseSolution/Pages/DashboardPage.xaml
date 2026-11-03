@@ -56,7 +56,7 @@
                     
                     
                 <Viewbox Margin="20" HorizontalAlignment="Center" VerticalAlignment="Center">
-                    <TextBlock x:Name="animText" Text="СКЛАД" FontFamily="/Fonts/#Retrogression, Segoe UI" FontSize="80" FontWeight="Bold">
+                    <TextBlock x:Name="animText" Text="ТЕРМЕТ" FontFamily="/Fonts/#Retrogression, Segoe UI" FontSize="80" FontWeight="Bold">
                         <TextBlock.Foreground>
                             <ImageBrush ImageSource="/Images/rose.png" Opacity="0.9"/>
                         </TextBlock.Foreground>
@@ -146,6 +146,8 @@
                     Background="{StaticResource {x:Static lib:CustomResources.PanelBrushKey}}"/>
             <Button Content="Аналитика"    Padding="15,8" Margin="5" Click="GoCharts_Click"
                     Background="{StaticResource {x:Static lib:CustomResources.PanelBrushKey}}"/>
+            <Button Content="Проект 2"    Padding="15,8" Margin="5" Click="GoProjct2_Click"
+        Background="{StaticResource {x:Static lib:CustomResources.PanelBrushKey}}"/>
 
         </StackPanel>
     </Grid>
