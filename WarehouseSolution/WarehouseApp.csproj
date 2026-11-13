@@ -13,9 +13,12 @@
     <None Remove="Data\SamplePage.html" />
     <None Remove="Fonts\Mtcorsva.ttf" />
     <None Remove="Fonts\Retrogression-Regular.ttf" />
+    <None Remove="Images\background1.jpg" />
+    <None Remove="Images\background2.jpg" />
     <None Remove="Images\bg_layer1_sky.png" />
     <None Remove="Images\bg_layer2_clouds.png" />
     <None Remove="Images\bg_layer3_city.png" />
+    <None Remove="Images\cardboard.jpg" />
     <None Remove="Images\cardboard_box_body.png" />
     <None Remove="Images\logo.png" />
     <None Remove="Images\rose.png" />
@@ -71,6 +74,15 @@
     </Resource>
     <Resource Include="Fonts\Retrogression-Regular.ttf">
       <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Images\background1.jpg">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Images\background2.jpg">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Images\cardboard.jpg">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Resource>
     <Resource Include="Images\logo.png">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>

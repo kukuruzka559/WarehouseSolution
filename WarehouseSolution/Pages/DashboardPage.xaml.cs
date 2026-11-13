@@ -38,6 +38,9 @@ namespace WarehouseApp.Pages
         private void GoProjct2_Click(object sender, RoutedEventArgs e) =>
             NavigationService?.Navigate(new BoxAnimationPage());
 
+        private void GoProjct3_Click(object sender, RoutedEventArgs e) =>
+            NavigationService?.Navigate(new ThreeDPage());
+
 
         //обработчик моего кастомного события 
         private void MyButton_CustomClick(object sender, RoutedEventArgs e)
