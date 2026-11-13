@@ -146,6 +146,8 @@
         Background="{StaticResource {x:Static lib:CustomResources.PanelBrushKey}}"/>
             <Button Content="Сменить цвет фона"    Padding="15,8" Margin="5" Click="ChangeTheme_Click"
 Background="{StaticResource {x:Static lib:CustomResources.PanelBrushKey}}"/>
+            <Button Content="Проект 3"    Padding="15,8" Margin="5" Click="GoProjct2_Click"
+Background="{StaticResource {x:Static lib:CustomResources.PanelBrushKey}}"/>
 
         </StackPanel>
     </Grid>
