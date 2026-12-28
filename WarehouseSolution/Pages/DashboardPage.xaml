@@ -52,7 +52,7 @@
                     
                     
                 <Viewbox Margin="20" HorizontalAlignment="Center" VerticalAlignment="Center">
-                    <TextBlock x:Name="animText" Text="ТЕРМЕТ" FontFamily="/Fonts/#Retrogression, Segoe UI" FontSize="80" FontWeight="Bold">
+                    <TextBlock x:Name="animText" Text="СКЛАД" FontFamily="/Fonts/#Retrogression, Segoe UI" FontSize="80" FontWeight="Bold">
                         <TextBlock.Foreground>
                             <ImageBrush ImageSource="/Images/rose.png" Opacity="0.9"/>
                         </TextBlock.Foreground>

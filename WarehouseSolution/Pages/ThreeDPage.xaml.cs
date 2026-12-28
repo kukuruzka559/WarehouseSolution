@@ -120,7 +120,7 @@ namespace WarehouseApp.Pages
             // Первый источник - направленный свет
             DirectionalLight light1 = new DirectionalLight();
 
-            light1.Color = Colors.Yellow;
+            light1.Color = Colors.Red;
             light1.Direction = new Vector3D(-1, -2, -3);
 
             lights.Children.Add(light1);
@@ -128,7 +128,7 @@ namespace WarehouseApp.Pages
             // Второй источник - точечный свет
             PointLight light2 = new PointLight();
 
-            light2.Color = Colors.Blue;
+            light2.Color = Colors.Green;
             light2.Position = new Point3D(2, 3, 3);
 
             lights.Children.Add(light2);
