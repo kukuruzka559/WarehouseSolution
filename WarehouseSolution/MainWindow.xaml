@@ -5,24 +5,34 @@
         Title="WarehouseApp — Складской учёт"
         Height="700" Width="1100"
         WindowStartupLocation="CenterScreen"
+        
+        
+        
         Background="{DynamicResource AppBackgroundBrush}"
+        
+        
         Closing="Window_Closing"
         KeyDown="Window_KeyDown">
 
-    <!-- Привязка команд в разметке -->
+    <!-- Привязка команд в разметке пункт 8--> 
     <Window.CommandBindings>
         <CommandBinding Command="ApplicationCommands.Open"
-                        Executed="Open_Executed" CanExecute="Open_CanExecute"/>
+                        Executed="Import_Executed"/>
         <CommandBinding Command="ApplicationCommands.Save"
                         Executed="Save_Executed" CanExecute="Save_CanExecute"/>
         <CommandBinding Command="ApplicationCommands.Find"
                         Executed="Find_Executed"/>
+        
+        
+        
         <CommandBinding Command="my:MyCommands.AddProductCommand"
                         Executed="AddProduct_Executed"/>
         <CommandBinding Command="my:MyCommands.ExportCommand"
                         Executed="Export_Executed"/>
         <CommandBinding Command="my:MyCommands.ShowChartsCommand"
                         Executed="ShowCharts_Executed"/>
+        <CommandBinding Command="my:MyCommands.ImportCommand"
+                Executed="Import_Executed"/>
     </Window.CommandBindings>
 
     <!-- Жесты -->
@@ -41,6 +51,8 @@
                 <Separator/>
                 <MenuItem Header="_Экспорт" Command="my:MyCommands.ExportCommand"
                           InputGestureText="Ctrl+E"/>
+                <MenuItem Header="_Импорт" Command="my:MyCommands.ImportCommand"
+                          InputGestureText="Ctrl+I"/>
                 <Separator/>
                 <MenuItem Header="В_ыход" Click="Exit_Click"/>
             </MenuItem>
@@ -63,6 +75,9 @@
         <!-- Панель инструментов -->
         <ToolBarTray DockPanel.Dock="Top">
             <ToolBar>
+                
+                
+
                 <Button Command="ApplicationCommands.Open" Width="30"
                         Content="{StaticResource OpenIcon}"/>
                 <Button Command="ApplicationCommands.Save" Width="30"
@@ -70,6 +85,7 @@
                 <Separator/>
                 <Button Command="my:MyCommands.AddProductCommand" Content="Добавить товар"/>
                 <Button Command="my:MyCommands.ExportCommand" Content="Экспорт"/>
+                <Button Command="my:MyCommands.ImportCommand" Content="Импорт"/>
             </ToolBar>
             <ToolBar>
                 <TextBlock Text="Поиск: " VerticalAlignment="Center"/>
@@ -86,6 +102,6 @@
         </StatusBar>
 
         <!-- Frame для страниц -->
-        <Frame x:Name="MainFrame" NavigationUIVisibility="Hidden"/>
+        <Frame x:Name="MainFrame" NavigationUIVisibility="Visible"/>
     </DockPanel>
 </Window>

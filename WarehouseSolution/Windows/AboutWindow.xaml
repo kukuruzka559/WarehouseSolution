@@ -3,9 +3,10 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         Title="О программе" Width="420" Height="300"
         WindowStartupLocation="CenterOwner">
-    <StackPanel Margin="20">
-        <TextBlock Text="WarehouseApp" FontSize="22" FontWeight="Bold"/>
-        <TextBlock Text="Учебный WPF-проект." TextWrapping="Wrap" Margin="0,10"/>
-        <Button Content="OK" Width="80" Margin="0,15" Click="Ok_Click"/>
+    <StackPanel Margin="20" HorizontalAlignment="Center">
+        <TextBlock x:Name="AboutTitle" Text="Title" FontSize="22" FontWeight="Bold"/>
+        <TextBlock x:Name="AboutPurpose" Text="Учебный WPF-проект." TextWrapping="Wrap" Margin="0,10" HorizontalAlignment="Center"/>
+        <TextBlock x:Name="AboutAuthor" Text="Кулинич Арсентий ПИ 4 курс" TextWrapping="Wrap" Margin="0,10" HorizontalAlignment="Center"/>
+        <Button Content="OK" Width="80" Click="Ok_Click" HorizontalAlignment="Center" VerticalAlignment="Center"/>
     </StackPanel>
 </Window>

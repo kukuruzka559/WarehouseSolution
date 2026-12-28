@@ -4,15 +4,24 @@
              xmlns:sys="clr-namespace:System;assembly=mscorlib"
              StartupUri="MainWindow.xaml">
     <Application.Resources>
+
+
+        <!--Глобальный (на всё приложение) ресурс-->
         <ResourceDictionary>
+            
+            
+            <!--вот тут подключаем ресы-->
             <ResourceDictionary.MergedDictionaries>
                 <ResourceDictionary Source="Resources/ResBrushes.xaml"/>
                 <ResourceDictionary Source="Resources/Styles.xaml"/>
             </ResourceDictionary.MergedDictionaries>
 
             <sys:String x:Key="AppTitle">Складской учёт</sys:String>
+
+
+            <!--Color="{x:Static SystemColors.ControlColor}"-->
             <SolidColorBrush x:Key="AppBackgroundBrush"
-                             Color="{x:Static SystemColors.ControlColor}"/>
+                            Color= "Aqua" />
             <FontFamily x:Key="AppFont">Segoe UI</FontFamily>
 
             <!-- Иконки для тулбара -->
@@ -20,4 +29,5 @@
             <TextBlock x:Key="SaveIcon" Text="💾" Style="{StaticResource IcoText}"/>
         </ResourceDictionary>
     </Application.Resources>
+
 </Application>

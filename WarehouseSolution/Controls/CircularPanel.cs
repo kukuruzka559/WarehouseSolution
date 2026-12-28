@@ -10,6 +10,10 @@ using System.Windows.Media;
 namespace WarehouseApp.Controls
 {
     /// <summary>Собственный контейнер: укладывает детей по окружности с поворотом.</summary>
+    /// MeasureOverride спрашивает у детей их желаемый размер. 
+    /// ArrangeOverride расставляет их по окружности через Math.Cos/Sin и поворачивает каждый RotateTransform. 
+    /// Используется на OrdersPage для вкладки «Кругом»
+
     public class CircularPanel : Panel
     {
         protected override Size MeasureOverride(Size availableSize)

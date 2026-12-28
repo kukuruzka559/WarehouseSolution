@@ -21,5 +21,9 @@ namespace WarehouseApp
         public static readonly RoutedUICommand FullScreenCommand =
             new RoutedUICommand("FullScreen", "FullScreen", typeof(MyCommands),
                 new InputGestureCollection { new KeyGesture(Key.F11) });
+
+        public static readonly RoutedUICommand ImportCommand =
+            new RoutedUICommand("Импорт", "Import", typeof(MyCommands),
+                new InputGestureCollection { new KeyGesture(Key.I, ModifierKeys.Control) });
     }
 }

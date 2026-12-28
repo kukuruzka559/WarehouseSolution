@@ -1,36 +1,68 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
-using System.Windows;
-using System.Windows.Controls;
-using System.Windows.Data;
-using System.Windows.Documents;
-using System.Windows.Input;
-using System.Windows.Media;
-using System.Windows.Media.Imaging;
-using System.Windows.Shapes;
-
-using System.Windows;
+﻿using System.Windows;
+using WarehouseApp.Models;
 
 namespace WarehouseApp.Windows
 {
     public partial class ProductEditWindow : Window
     {
-        public string ResultText { get; private set; } = "";
+        private readonly Product? _existing;
 
-        public ProductEditWindow() { InitializeComponent(); }
+        /// <summary>Результат — готовый объект Product (созданный или изменённый).</summary>
+        public Product? Result { get; private set; }
 
-        public ProductEditWindow(string initial) : this()
+        /// <summary>Создание нового товара.</summary>
+        public ProductEditWindow()
         {
-            var parts = initial.Split(',');
-            if (parts.Length >= 1) txtName.Text = parts[0].Trim();
-            if (parts.Length >= 2) txtQty.Text = parts[1].Replace("шт.", "").Trim();
-            if (parts.Length >= 3) txtPrice.Text = parts[2].Replace("₽", "").Trim();
+            InitializeComponent();
+            Title = "Новый товар";
+        }
+
+        /// <summary>Редактирование существующего.</summary>
+        public ProductEditWindow(Product p) : this()
+        {
+            _existing = p;
+            Title = "Редактирование товара";
+            txtName.Text = p.Name;
+            txtPrice.Text = p.Price.ToString();
+            txtQty.Text = p.Quantity.ToString();
         }
 
         private void Ok_Click(object sender, RoutedEventArgs e)
         {
-            ResultText = $"{txtName.Text}, {txtQty.Text} шт., {txtPrice.Text}";
+            if (string.IsNullOrWhiteSpace(txtName.Text))
+            {
+                MessageBox.Show("Введите наименование.");
+                return;
+            }
+            if (!decimal.TryParse(txtPrice.Text, out decimal price) || price < 0)
+            {
+                MessageBox.Show("Цена должна быть положительным числом.");
+                return;
+            }
+            if (!int.TryParse(txtQty.Text, out int qty) || qty < 0)
+            {
+                MessageBox.Show("Количество должно быть целым неотрицательным.");
+                return;
+            }
+
+            if (_existing != null)
+            {
+                // Режим редактирования — изменяем существующий объект
+                _existing.Name = txtName.Text.Trim();
+                _existing.Price = price;
+                _existing.Quantity = qty;
+                Result = _existing;
+            }
+            else
+            {
+                // Режим создания — новый объект без Id (его выдаст ProductsPage)
+                Result = new Product
+                {
+                    Name = txtName.Text.Trim(),
+                    Price = price,
+                    Quantity = qty
+                };
+            }
             DialogResult = true;
         }
     }

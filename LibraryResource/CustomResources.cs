@@ -9,6 +9,8 @@ namespace LibraryResource
 {
     public class CustomResources : Control
     {
+        // ComponentResourceKey, чтобы ключи из библиотеки
+        // не конфликтовали с ключами основного проекта
         public static readonly ComponentResourceKey HeaderBrushKey =
             new ComponentResourceKey(typeof(CustomResources), "HeaderBrush");
         public static readonly ComponentResourceKey PanelBrushKey =

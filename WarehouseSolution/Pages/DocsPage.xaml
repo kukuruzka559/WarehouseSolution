@@ -5,82 +5,92 @@
 
     <TabControl Margin="10">
         <TabItem Header="Форматирование">
-            <FlowDocumentScrollViewer>
-                <FlowDocument ColumnWidth="380" ColumnGap="25"
-                              ColumnRuleWidth="2" ColumnRuleBrush="#FF1E90FF"
-                              IsOptimalParagraphEnabled="True"
-                              FontFamily="Segoe UI">
-                    <Paragraph FontSize="18" FontWeight="Bold" TextAlignment="Center">
-                        Правила складского учёта
-                    </Paragraph>
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
 
-                    <Paragraph>
-                        <Bold>Жирный</Bold> ,
-                        <Italic>курсив</Italic> ,
-                        <Underline>подчёркнутый</Underline> ,
-                        <Run Foreground="Red">красный</Run> .
-                    </Paragraph>
+                
 
-                    <Section FontSize="14" FontWeight="Bold" Foreground="#FF1565C0">
-                        <Paragraph>Раздел 1. Приём товара</Paragraph>
-                    </Section>
-                    <Paragraph>Приём осуществляется по накладной...</Paragraph>
+                <!-- Документ -->
+                <FlowDocumentScrollViewer Grid.Row="1" x:Name="mainDoc">
+                    <FlowDocument ColumnWidth="380" ColumnGap="25"
+                          ColumnRuleWidth="2" ColumnRuleBrush="#FF1E90FF"
+                          IsOptimalParagraphEnabled="True"
+                          FontFamily="Segoe UI">
+                        <Paragraph FontSize="18" FontWeight="Bold" TextAlignment="Center">
+                            Правила складского учёта
+                        </Paragraph>
 
-                    <Section FontSize="14" FontWeight="Bold" Foreground="#FF1565C0">
-                        <Paragraph>Раздел 2. Отгрузка</Paragraph>
-                    </Section>
-                    <Paragraph>Отгрузка выполняется после оплаты...</Paragraph>
+                        <Paragraph>
+                            <Bold>Жирный</Bold> ,
+                            <Italic>курсив</Italic> ,
+                            <Underline>подчёркнутый</Underline> ,
+                            <Run Foreground="Red">красный</Run> .
+                        </Paragraph>
 
-                    <List MarkerStyle="Decimal" FontFamily="Arial">
-                        <ListItem>
-                            <Paragraph>Проверить накладную</Paragraph>
-                        </ListItem>
-                        <ListItem>
-                            <Paragraph>Осмотреть упаковку</Paragraph>
-                        </ListItem>
-                        <ListItem>
-                            <Paragraph>Сверить количество</Paragraph>
-                        </ListItem>
-                    </List>
+                        <Section FontSize="14" FontWeight="Bold" Foreground="#FF1565C0">
+                            <Paragraph>Раздел 1. Приём товара</Paragraph>
+                        </Section>
+                        <Paragraph>Приём осуществляется по накладной...</Paragraph>
 
-                    <Table CellSpacing="0" BorderBrush="Black" BorderThickness="1">
-                        <Table.Columns>
-                            <TableColumn Width="80"/>
-                            <TableColumn Width="120"/>
-                        </Table.Columns>
-                        <TableRowGroup>
-                            <TableRow Background="#FFE0E0FF" FontWeight="Bold">
-                                <TableCell>
-                                    <Paragraph>Артикул</Paragraph>
-                                </TableCell>
-                                <TableCell>
-                                    <Paragraph>Кол-во</Paragraph>
-                                </TableCell>
-                            </TableRow>
-                            <TableRow>
-                                <TableCell>
-                                    <Paragraph>A-001</Paragraph>
-                                </TableCell>
-                                <TableCell>
-                                    <Paragraph>15</Paragraph>
-                                </TableCell>
-                            </TableRow>
-                            <TableRow Background="#FFF5F5F5">
-                                <TableCell>
-                                    <Paragraph>B-002</Paragraph>
-                                </TableCell>
-                                <TableCell>
-                                    <Paragraph>30</Paragraph>
-                                </TableCell>
-                            </TableRow>
-                        </TableRowGroup>
-                    </Table>
+                        <Section FontSize="14" FontWeight="Bold" Foreground="#FF1565C0">
+                            <Paragraph>Раздел 2. Отгрузка</Paragraph>
+                        </Section>
+                        <Paragraph>Отгрузка выполняется после оплаты...</Paragraph>
 
-                    <Paragraph FontFamily="/Fonts/#Retrogression, Segoe UI" FontSize="16">
-                        Пу-пу-пу-пу... Локальный шрифт
-                    </Paragraph>
-                </FlowDocument>
-            </FlowDocumentScrollViewer>
+                        <List MarkerStyle="Decimal" FontFamily="Arial">
+                            <ListItem>
+                                <Paragraph>Проверить накладную</Paragraph>
+                            </ListItem>
+                            <ListItem>
+                                <Paragraph>Осмотреть упаковку</Paragraph>
+                            </ListItem>
+                            <ListItem>
+                                <Paragraph>Сверить количество</Paragraph>
+                            </ListItem>
+                        </List>
+
+                        <Table CellSpacing="0" BorderBrush="Black" BorderThickness="1">
+                            <Table.Columns>
+                                <TableColumn Width="80"/>
+                                <TableColumn Width="120"/>
+                            </Table.Columns>
+                            <TableRowGroup>
+                                <TableRow Background="#FFE0E0FF" FontWeight="Bold">
+                                    <TableCell>
+                                        <Paragraph>Артикул</Paragraph>
+                                    </TableCell>
+                                    <TableCell>
+                                        <Paragraph>Кол-во</Paragraph>
+                                    </TableCell>
+                                </TableRow>
+                                <TableRow>
+                                    <TableCell>
+                                        <Paragraph>A-001</Paragraph>
+                                    </TableCell>
+                                    <TableCell>
+                                        <Paragraph>15</Paragraph>
+                                    </TableCell>
+                                </TableRow>
+                                <TableRow Background="#FFF5F5F5">
+                                    <TableCell>
+                                        <Paragraph>B-002</Paragraph>
+                                    </TableCell>
+                                    <TableCell>
+                                        <Paragraph>30</Paragraph>
+                                    </TableCell>
+                                </TableRow>
+                            </TableRowGroup>
+                        </Table>
+
+                        <Paragraph FontFamily="/Fonts/#Retrogression, Segoe UI" FontSize="24">
+                            Пу-пу-пу-пу... Локальный шрифт
+                        </Paragraph>
+                    </FlowDocument>
+                </FlowDocumentScrollViewer>
+            </Grid>
         </TabItem>
 
         <TabItem Header="Загрузка XAML">
@@ -92,20 +102,315 @@
             <WebBrowser x:Name="htmlBrowser" Initialized="HtmlBrowser_Initialized"/>
         </TabItem>
 
+        <!--<TabItem Header="TXT на лету">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+
+                --><!-- Кнопки загрузки --><!--
+                <StackPanel Orientation="Horizontal" Grid.Row="0" Margin="5">
+                    <Button Content="Загрузить" Click="LoadTxt_Click" Padding="10,5"/>
+                    <Button Content="Из потока" Click="LoadStream_Click" Padding="10,5" Margin="5,0"/>
+                </StackPanel>
+
+                --><!-- Панель Find/Replace --><!--
+                <Border Grid.Row="1" Background="#FFF5F5F5" BorderBrush="#FFCCCCCC"
+                BorderThickness="0,1,0,1" Padding="5" Margin="0,5">
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock Text="Найти:" VerticalAlignment="Center"/>
+                        <TextBox x:Name="txtFind" Width="130" Margin="5,0,0,0"/>
+                        <TextBlock Text="Заменить на:" VerticalAlignment="Center" Margin="12,0,0,0"/>
+                        <TextBox x:Name="txtReplace" Width="130" Margin="5,0,0,0"/>
+                        <Button Content="Найти" Click="Find_Click" Padding="10,3" Margin="12,0,0,0"/>
+                        <Button Content="Заменить всё" Click="ReplaceAll_Click" Padding="10,3" Margin="5,0,0,0"/>
+                    </StackPanel>
+                </Border>
+
+                --><!-- Документ --><!--
+                <FlowDocumentScrollViewer Grid.Row="2" x:Name="txtHost" Margin="5">
+                    <FlowDocument x:Name="txtFlow" FontSize="14"/>
+                </FlowDocumentScrollViewer>
+            </Grid>
+        </TabItem>-->
+
         <TabItem Header="TXT на лету">
             <Grid>
                 <Grid.RowDefinitions>
                     <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
                     <RowDefinition Height="*"/>
                 </Grid.RowDefinitions>
-                <StackPanel Orientation="Horizontal" Margin="5">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="200"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+
+                <!-- Кнопки загрузки -->
+                <StackPanel Grid.Row="0" Grid.ColumnSpan="2" Orientation="Horizontal" Margin="5">
                     <Button Content="Загрузить" Click="LoadTxt_Click" Padding="10,5"/>
                     <Button Content="Из потока" Click="LoadStream_Click" Padding="10,5" Margin="5,0"/>
                 </StackPanel>
-                <FlowDocumentScrollViewer x:Name="txtHost" Grid.Row="1" Margin="5">
+
+                <!-- Панель Find/Replace (как было) -->
+                <Border Grid.Row="1" Grid.ColumnSpan="2" Background="#FFF5F5F5" BorderBrush="#FFCCCCCC"
+                BorderThickness="0,1,0,1" Padding="5" Margin="0,5">
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock Text="Найти:" VerticalAlignment="Center"/>
+                        <TextBox x:Name="txtFind" Width="130" Margin="5,0,0,0"/>
+                        <TextBlock Text="Заменить на:" VerticalAlignment="Center" Margin="12,0,0,0"/>
+                        <TextBox x:Name="txtReplace" Width="130" Margin="5,0,0,0"/>
+                        <Button Content="Найти" Click="Find_Click" Padding="10,3" Margin="12,0,0,0"/>
+                        <Button Content="Заменить всё" Click="ReplaceAll_Click" Padding="10,3" Margin="5,0,0,0"/>
+                    </StackPanel>
+                </Border>
+
+                <!-- Оглавление слева -->
+                <Border Grid.Row="2" Grid.Column="0" BorderBrush="#FFCCCCCC" BorderThickness="0,0,1,0"
+                Background="#FFFAFAFA">
+                    <DockPanel>
+                        <TextBlock DockPanel.Dock="Top" Text="Оглавление"
+                           FontWeight="Bold" Padding="8,6" Background="#FFEEEEEE"/>
+                        <ListBox x:Name="lstToc"
+                         SelectionChanged="lstToc_SelectionChanged"
+                         BorderThickness="0" Background="Transparent"
+                         FontSize="12"/>
+                    </DockPanel>
+                </Border>
+
+                <!-- Документ -->
+                <FlowDocumentScrollViewer Grid.Row="2" Grid.Column="1" x:Name="txtHost" Margin="5">
                     <FlowDocument x:Name="txtFlow" FontSize="14"/>
                 </FlowDocumentScrollViewer>
             </Grid>
         </TabItem>
+
+        <!-- ========== 5. Отчёт по проекту ========== -->
+        <!--<TabItem Header="Отчёт по проекту">
+            <FlowDocumentScrollViewer>
+                <FlowDocument FontFamily="Segoe UI" FontSize="13" ColumnWidth="600">
+                    <Paragraph FontSize="20" FontWeight="Bold" TextAlignment="Center"
+                       Foreground="#FF1565C0" Margin="0,0,0,15">
+                        Отчёт по проекту «Складской учёт»
+                    </Paragraph>
+
+                    <Paragraph FontStyle="Italic" TextAlignment="Center" Margin="0,0,0,20">
+                        Документ описывает, что реализовано по каждому пункту ТЗ
+                и назначение использованных компонентов.
+                    </Paragraph>
+
+                    --><!-- ============ ЭТАП 1 ============ --><!--
+                    <Section Foreground="#FF1565C0" FontSize="16" FontWeight="Bold">
+                        <Paragraph>Этап 1. Основные элементы WPF</Paragraph>
+                    </Section>
+
+                    <List MarkerStyle="Decimal" Margin="0,0,0,15">
+                        <ListItem>
+                            <Paragraph>
+                                <Bold>≥2 страниц:</Bold> 5 страниц — Dashboard, Products, Orders, Docs, Analytics.
+                            </Paragraph>
+                        </ListItem>
+                        <ListItem>
+                            <Paragraph>
+                                <Bold>Разные Brush:</Bold> LinearGradientBrush (HeaderGradient), RadialGradientBrush (RadialPanel), SolidColorBrush (PrimaryBrush), ImageBrush (TextureBrush) — файл Resources/ResBrushes.xaml.
+                            </Paragraph>
+                        </ListItem>
+                        <ListItem>
+                            <Paragraph>
+                                <Bold>≥5 элементов управления:</Bold> Menu, ToolBar, TabControl, ToolTip, Border, Popup, ScrollViewer, Viewbox. Обработчики — на Menu (Справка → О программе) и на Button тулбара.
+                            </Paragraph>
+                        </ListItem>
+                        <ListItem>
+                            <Paragraph>
+                                <Bold>Контейнеры:</Bold> Grid (сложный, Dashboard), DockPanel (MainWindow), StackPanel (везде), CircularPanel — собственный менеджер в Controls/CircularPanel.cs (раскладка по кругу с поворотом).
+                            </Paragraph>
+                        </ListItem>
+                        <ListItem>
+                            <Paragraph>
+                                <Bold>Текстовые компоненты:</Bold> TextBox (ввод имени клиента, поиск), TextBlock (заголовки, сводка), RichTextBox (встроенный во FlowDocumentScrollViewer).
+                            </Paragraph>
+                        </ListItem>
+                        <ListItem>
+                            <Paragraph>
+                                <Bold>Доп. шрифты + fallback:</Bold> Retrogression в Fonts/. Fallback — через запятую в FontFamily.
+                            </Paragraph>
+                        </ListItem>
+                        <ListItem>
+                            <Paragraph>
+                                <Bold>Анимация текста:</Bold> TextBlock «СКЛАД» на Dashboard — пульсация Opacity + поворот Angle по MouseEnter.
+                            </Paragraph>
+                        </ListItem>
+                        <ListItem>
+                            <Paragraph>
+                                <Bold>Текстура на текст:</Bold> ImageBrush в Foreground текста «СКЛАД» (Dashboard).
+                            </Paragraph>
+                        </ListItem>
+                        <ListItem>
+                            <Paragraph>
+                                <Bold>Форматирование:</Bold> FlowDocument в DocsPage — Bold, Italic, Underline, цветные Run, таблица (Table), списки (List), Section.
+                            </Paragraph>
+                        </ListItem>
+                        <ListItem>
+                            <Paragraph>
+                                <Bold>Автонумерация:</Bold> List MarkerStyle="Decimal" (DocsPage) и "Decimal" в списке заказов (OrdersPage).
+                            </Paragraph>
+                        </ListItem>
+                        <ListItem>
+                            <Paragraph>
+                                <Bold>Загрузка:</Bold> XAML-документ через XamlReader.Load (вкладка «Загрузка XAML»), HTML через WebBrowser, TXT — из файла и из потока.
+                            </Paragraph>
+                        </ListItem>
+                        <ListItem>
+                            <Paragraph>
+                                <Bold>TXT на лету:</Bold> SampleDocument.txt читается и превращается во FlowDocument с нумерованным списком (BuildFlow).
+                            </Paragraph>
+                        </ListItem>
+                        <ListItem>
+                            <Paragraph>
+                                <Bold>Расщепление документа:</Bold>
+                                <Bold>эта вкладка</Bold> — FlowDocument разбит на Section по этапам, каждый этап содержит нумерованный список требований.
+                            </Paragraph>
+                        </ListItem>
+                        <ListItem>
+                            <Paragraph>
+                                <Bold>Полный экран:</Bold> MainWindow.ToggleFullScreen() — F11 включает/выключает, Esc выходит.
+                            </Paragraph>
+                        </ListItem>
+                        <ListItem>
+                            <Paragraph>
+                                <Bold>ImageDrawing + дочерние окна:</Bold> три «камеры наблюдения» на AnalyticsPage через DrawingGroup + ImageDrawing; дочерние окна — ProductEditWindow, QuantityDialog, OrderDetailsWindow, AboutWindow, FindReplaceWindow.
+                            </Paragraph>
+                        </ListItem>
+                        <ListItem>
+                            <Paragraph>
+                                <Bold>GeometryDrawing:</Bold> график «Заказы по месяцам» (AnalyticsPage) — точки соединены линиями, подписи через FormattedText.BuildGeometry.
+                            </Paragraph>
+                        </ListItem>
+                    </List>
+
+                    --><!-- ============ ЭТАП 2 ============ --><!--
+                    <Section Foreground="#FF1565C0" FontSize="16" FontWeight="Bold">
+                        <Paragraph>Этап 2. События и команды</Paragraph>
+                    </Section>
+
+                    <List MarkerStyle="Decimal" Margin="0,0,0,15">
+                        <ListItem>
+                            <Paragraph>
+                                <Bold>≥3 страниц:</Bold> 5 страниц.
+                            </Paragraph>
+                        </ListItem>
+                        <ListItem>
+                            <Paragraph>
+                                <Bold>События клавиатуры и мыши:</Bold> клавиатура — KeyDown (Esc), жесты Ctrl+N / Ctrl+E / Ctrl+I / Ctrl+F / F11; мышь — MouseRightButtonDown (Dashboard), MouseDoubleClick (заказы), DragDrop.
+                            </Paragraph>
+                        </ListItem>
+                        <ListItem>
+                            <Paragraph>
+                                <Bold>Drag&amp;Drop:</Bold> товар из таблицы Products → корзина текущего заказа (Basket_Drop).
+                            </Paragraph>
+                        </ListItem>
+                        <ListItem>
+                            <Paragraph>
+                                <Bold>Маршрутизация:</Bold> туннельное PreviewMouseDown и пузырьковое MouseDown на ProductsPage, вывод в StatusBar вида «[Tunnel] ProductsPage.PreviewMouseDown».
+                            </Paragraph>
+                        </ListItem>
+                        <ListItem>
+                            <Paragraph>
+                                <Bold>Пользовательское событие:</Bold> Controls/MyButton.cs — класс MyButton с событием TapEvent (RoutedEvent, стратегия Bubble).
+                            </Paragraph>
+                        </ListItem>
+                        <ListItem>
+                            <Paragraph>
+                                <Bold>≥3 пользовательские команды:</Bold> MyCommands.cs — AddProductCommand, ExportCommand, ImportCommand, ShowChartsCommand, FullScreenCommand.
+                            </Paragraph>
+                        </ListItem>
+                        <ListItem>
+                            <Paragraph>
+                                <Bold>≥5 библиотечных команд:</Bold> ApplicationCommands.Open, Save, Cut, Copy, Paste, Find.
+                            </Paragraph>
+                        </ListItem>
+                        <ListItem>
+                            <Paragraph>
+                                <Bold>Привязка к слушателю:</Bold> MainWindow.CommandBindings — Executed + CanExecute.
+                            </Paragraph>
+                        </ListItem>
+                        <ListItem>
+                            <Paragraph>
+                                <Bold>Привязка в разметке:</Bold> Command="my:MyCommands.ExportCommand" на MenuItem и Button.
+                            </Paragraph>
+                        </ListItem>
+                        <ListItem>
+                            <Paragraph>
+                                <Bold>Прямой вызов:</Bold> ProductsPage — кнопка «Прямой вызов Export» → MyCommands.ExportCommand.Execute(null, this).
+                            </Paragraph>
+                        </ListItem>
+                        <ListItem>
+                            <Paragraph>
+                                <Bold>Жесты:</Bold> KeyGesture Ctrl+N / Ctrl+E / Ctrl+I / Ctrl+F, KeyGesture F11.
+                            </Paragraph>
+                        </ListItem>
+                        <ListItem>
+                            <Paragraph>
+                                <Bold>Главное и контекстное меню:</Bold> главное — в MainWindow (Файл / Правка / Вид / Справка); контекстные — на ListView товаров (Редактировать / В заказ / Удалить).
+                            </Paragraph>
+                        </ListItem>
+                        <ListItem>
+                            <Paragraph>
+                                <Bold>Find / Replace:</Bold> панель на вкладке «TXT на лету» в DocsPage — «Найти» считает вхождения в строке, «Заменить всё» — string.Replace + перерисовка.
+                            </Paragraph>
+                        </ListItem>
+                        <ListItem>
+                            <Paragraph>
+                                <Bold>Вложенные ресурсы:</Bold> Resources/StringTable.ru-ru.resText (Build Action = Embedded Resource), читается в AboutWindow через ResourceManager.
+                            </Paragraph>
+                        </ListItem>
+                        <ListItem>
+                            <Paragraph>
+                                <Bold>Справка:</Bold> AboutWindow — назначение приложения и информация о разработчике.
+                            </Paragraph>
+                        </ListItem>
+                    </List>
+
+                    --><!-- ============ ЭТАП 3 ============ --><!--
+                    <Section Foreground="#FF1565C0" FontSize="16" FontWeight="Bold">
+                        <Paragraph>Этап 3. Ресурсы</Paragraph>
+                    </Section>
+
+                    <List MarkerStyle="Decimal">
+                        <ListItem>
+                            <Paragraph>
+                                <Bold>≥5 страниц:</Bold> Dashboard, Products, Orders, Docs, Analytics.
+                            </Paragraph>
+                        </ListItem>
+                        <ListItem>
+                            <Paragraph>
+                                <Bold>≥3 коллекции ресурсов:</Bold> Application.Resources (App.xaml) + Window.Resources (MainWindow) + Page.Resources (DashboardPage) + ResourceDictionary LibraryResource.
+                            </Paragraph>
+                        </ListItem>
+                        <ListItem>
+                            <Paragraph>
+                                <Bold>Отдельный файл ресурсов:</Bold> Resources/ResBrushes.xaml — подключён через MergedDictionaries.
+                            </Paragraph>
+                        </ListItem>
+                        <ListItem>
+                            <Paragraph>
+                                <Bold>Static + Dynamic:</Bold> StaticResource — {StaticResource PrimaryBrush} в стилях; DynamicResource — Background="{DynamicResource AppBackgroundBrush}" в MainWindow.
+                            </Paragraph>
+                        </ListItem>
+                        <ListItem>
+                            <Paragraph>
+                                <Bold>Библиотека ресурсов:</Bold> проект LibraryResource (WPF Custom Control Library), ключи через ComponentResourceKey, используется в MainWindow.
+                            </Paragraph>
+                        </ListItem>
+                    </List>
+
+                    <Paragraph FontStyle="Italic" TextAlignment="Center" Margin="0,25,0,0" Foreground="Gray">
+                        — Конец документа —
+                    </Paragraph>
+                </FlowDocument>
+            </FlowDocumentScrollViewer>
+        </TabItem>-->
     </TabControl>
 </Page>
